@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Cursor
+.cursor/
+
+# Python (本仓库阶段 2-4 可能会涉及)
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Personal notes(暂存私人内容)
+_drafts/
+_private/
+*.local.md
