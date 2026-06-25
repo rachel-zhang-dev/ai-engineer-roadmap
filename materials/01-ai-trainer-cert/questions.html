@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>人工智能训练师 · 题库 · 上海 A 类补贴</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --panel-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --accent: #2563eb;
+      --accent-strong: #1d4ed8;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --pink: #db2777;
+      --teal: #0d9488;
+      --tag-bg: #f1f5f9;
+      --code-bg: #f8fafc;
+      --code-text: #0f172a;
+      --code-key: #b45309;
+      --shadow: 0 2px 8px rgba(15,23,42,.06);
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.7;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 10px;
+      position: relative;
+    }
+    .header-actions {
+      position: absolute; top: 12px; right: 14px;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .lang-toggle {
+      display: inline-flex; gap: 0;
+      background: var(--panel-soft); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+    }
+    .lang-btn {
+      padding: 4px 10px; border-radius: 999px;
+      background: transparent; border: none;
+      color: var(--text-muted); font-size: 11.5px; font-weight: 500;
+      cursor: pointer; transition: all .15s ease;
+      letter-spacing: .2px;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: var(--accent-strong); color: #fff;
+      box-shadow: 0 1px 3px rgba(37,99,235,.25);
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px 8px;
+    }
+    .header h1 {
+      font-size: 17px; color: var(--accent); margin-bottom: 4px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      line-height: 1.3;
+      padding-right: 110px;
+    }
+    .header h1 .badge {
+      font-size: 10px; padding: 2px 6px; border-radius: 4px;
+      background: var(--accent-strong); color: #fff; font-weight: 600;
+      white-space: nowrap;
+    }
+    .header p { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+
+    .stats {
+      display: flex; gap: 8px; margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .stat {
+      flex: 1; background: var(--panel-soft); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 8px; text-align: center;
+      box-shadow: 0 1px 2px rgba(15,23,42,.03);
+    }
+    .stat-num { font-size: 16px; font-weight: 700; color: var(--accent); }
+    .stat-label { color: var(--text-muted); font-size: 11px; }
+    .stat.done .stat-num { color: var(--success); }
+    .stat.review .stat-num { color: var(--warning); }
+
+    .search {
+      width: 100%; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel-soft);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    .categories {
+      display: flex; gap: 6px; overflow-x: auto;
+      margin-top: 8px; padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex-shrink: 0; padding: 6px 12px; border-radius: 999px;
+      background: var(--panel); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .cat-btn.active {
+      background: var(--accent-strong); border-color: var(--accent-strong);
+      color: #fff; font-weight: 600;
+    }
+    .cat-btn .count {
+      display: inline-block; margin-left: 4px; opacity: .7; font-size: 11px;
+    }
+
+    main {
+      max-width: 800px; margin: 0 auto;
+      padding: 16px 12px 80px;
+    }
+
+    .group-title {
+      font-size: 13px; color: var(--accent); margin: 22px 4px 10px;
+      letter-spacing: .5px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .group-title::before {
+      content: ""; width: 3px; height: 14px; background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .qcard {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color .15s ease, box-shadow .15s ease;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+    }
+    .qcard.expanded {
+      border-color: var(--accent-strong);
+      box-shadow: 0 4px 12px rgba(37,99,235,.08);
+    }
+    .qcard.done { opacity: .6; }
+    .qcard.done .q-head { background: rgba(5,150,105,.06); }
+
+    .q-head {
+      padding: 12px 14px; cursor: pointer; user-select: none;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .q-num {
+      flex-shrink: 0; width: 26px; height: 26px; line-height: 26px;
+      text-align: center; border-radius: 6px;
+      background: var(--panel-soft); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; font-weight: 600;
+    }
+    .q-title-wrap { flex: 1; min-width: 0; }
+    .q-title {
+      font-size: 14.5px; font-weight: 500; line-height: 1.55;
+      color: var(--text);
+    }
+    .q-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+    .tag {
+      font-size: 10px; padding: 2px 7px; border-radius: 4px;
+      background: var(--tag-bg); color: var(--text-muted);
+    }
+    .tag.must { background: rgba(220,38,38,.10); color: var(--danger); }
+    .tag.nice { background: rgba(124,58,237,.10); color: var(--purple); }
+    .tag.hot  { background: rgba(217,119,6,.12);  color: var(--warning); }
+    .tag.code { background: rgba(37,99,235,.10);  color: var(--accent); }
+    .tag.star { background: rgba(13,148,136,.10); color: var(--teal); }
+
+    .q-icon {
+      flex-shrink: 0; color: var(--text-dim); font-size: 12px;
+      transition: transform .2s ease; padding-top: 4px;
+    }
+    .qcard.expanded .q-icon { transform: rotate(90deg); color: var(--accent); }
+
+    .q-body {
+      display: none; padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 2px;
+      animation: slide .2s ease;
+    }
+    .qcard.expanded .q-body { display: block; }
+    @keyframes slide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ans-block { margin-top: 12px; }
+    .ans-label {
+      font-size: 12px; color: var(--accent); font-weight: 600;
+      margin-bottom: 6px; letter-spacing: .3px;
+    }
+    .ans-label.bonus { color: var(--warning); }
+    .ans-label.pitfall { color: var(--danger); }
+
+    .ans-content {
+      font-size: 13.5px; color: var(--text); line-height: 1.75;
+    }
+    .ans-content ul, .ans-content ol { padding-left: 20px; margin: 4px 0; }
+    .ans-content li { margin-bottom: 3px; }
+    .ans-content p { margin: 4px 0; }
+    .ans-content strong { color: var(--accent); font-weight: 600; }
+    .ans-content em { color: var(--teal); font-style: normal; font-weight: 500; }
+    .ans-content code {
+      background: var(--code-bg); color: var(--code-key);
+      padding: 1px 5px; border-radius: 3px;
+      font-family: "SF Mono", Menlo, monospace; font-size: 12.5px;
+      border: 1px solid var(--border);
+    }
+    .ans-content pre {
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 12px; margin: 6px 0;
+      overflow-x: auto; font-size: 12px; line-height: 1.55;
+    }
+    .ans-content pre code {
+      background: none; padding: 0; color: var(--code-text); border: none;
+    }
+    .ans-content blockquote {
+      border-left: 3px solid var(--teal);
+      padding: 8px 12px; margin: 8px 0;
+      color: var(--text); font-size: 13px;
+      background: rgba(13,148,136,.05);
+      border-radius: 0 6px 6px 0;
+    }
+    .ans-content table {
+      border-collapse: collapse; width: 100%; font-size: 12.5px;
+      margin: 6px 0;
+    }
+    .ans-content table td, .ans-content table th {
+      border: 1px solid var(--border); padding: 6px 8px; text-align: left;
+    }
+    .ans-content table th { background: var(--panel-soft); }
+
+    .action-row {
+      display: flex; gap: 8px; margin-top: 14px;
+      padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+    .action-btn {
+      flex: 1; padding: 7px; border-radius: 6px;
+      background: var(--panel-soft); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .action-btn:hover { color: var(--text); border-color: var(--accent); }
+    .action-btn.done { color: var(--success); border-color: rgba(16,185,129,.4); }
+    .action-btn.review { color: var(--warning); border-color: rgba(245,158,11,.4); }
+
+    .empty {
+      text-align: center; padding: 48px 20px; color: var(--text-muted);
+      font-size: 14px; line-height: 1.8;
+    }
+    .empty .empty-title {
+      font-size: 15px; color: var(--text); margin-bottom: 8px; font-weight: 500;
+    }
+    .empty .empty-hint {
+      font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+    }
+    .empty .clear-search-btn {
+      padding: 8px 18px; border-radius: 8px;
+      background: var(--accent-strong); color: #fff;
+      border: none; cursor: pointer; font-size: 13.5px;
+    }
+
+    .top-btn {
+      position: fixed; right: 16px; bottom: 16px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent-strong); color: #fff;
+      border: none; cursor: pointer;
+      box-shadow: var(--shadow); font-size: 18px;
+      display: none; align-items: center; justify-content: center;
+      z-index: 100;
+    }
+    .top-btn.show { display: flex; }
+
+    @media (min-width: 768px) {
+      html, body { font-size: 16px; line-height: 1.75; }
+      main { max-width: 900px; padding: 28px 28px 100px; }
+      .header { padding: 22px 28px 16px; }
+      .header-actions { top: 18px; right: 24px; gap: 10px; }
+      .lang-btn { padding: 5px 14px; font-size: 13px; }
+      .header h1 { font-size: 24px; gap: 10px; padding-right: 160px; }
+      .header h1 .badge { font-size: 12px; padding: 3px 9px; }
+      .header p { font-size: 14px; margin-bottom: 14px; }
+      .stats { gap: 12px; margin-bottom: 14px; }
+      .stat { padding: 10px 12px; }
+      .stat-num { font-size: 22px; }
+      .stat-label { font-size: 13px; }
+      .search { padding: 11px 14px; font-size: 15px; }
+      .toolbar { padding: 14px 28px 10px; }
+      .categories { gap: 8px; margin-top: 12px; }
+      .cat-btn { padding: 8px 16px; font-size: 13.5px; }
+      .group-title { font-size: 16px; margin: 28px 4px 14px; }
+      .group-title::before { width: 4px; height: 18px; }
+      .qcard { border-radius: 14px; margin-bottom: 14px; }
+      .q-head { padding: 16px 18px; gap: 14px; }
+      .q-num { width: 32px; height: 32px; line-height: 32px; font-size: 13.5px; }
+      .q-title { font-size: 16.5px; line-height: 1.6; }
+      .q-tags { gap: 6px; margin-top: 8px; }
+      .tag { font-size: 11.5px; padding: 3px 9px; }
+      .q-icon { font-size: 14px; padding-top: 6px; }
+      .q-body { padding: 0 18px 18px; }
+      .ans-block { margin-top: 16px; }
+      .ans-label { font-size: 14px; margin-bottom: 8px; }
+      .ans-content { font-size: 15px; line-height: 1.85; }
+      .ans-content ul, .ans-content ol { padding-left: 24px; }
+      .ans-content li { margin-bottom: 5px; }
+      .ans-content code { font-size: 13.5px; padding: 2px 6px; }
+      .ans-content pre { padding: 14px 16px; font-size: 13.5px; line-height: 1.7; }
+      .ans-content blockquote { padding: 12px 16px; font-size: 14.5px; line-height: 1.85; }
+      .ans-content table { font-size: 13.5px; }
+      .ans-content table td, .ans-content table th { padding: 8px 12px; }
+      .action-row { gap: 10px; margin-top: 18px; padding-top: 14px; }
+      .action-btn { padding: 9px; font-size: 13.5px; }
+      .top-btn { width: 48px; height: 48px; right: 24px; bottom: 24px; font-size: 20px; }
+    }
+
+    @media (min-width: 1100px) {
+      main { max-width: 1000px; padding: 36px 36px 120px; }
+      .header { padding: 28px 36px 20px; }
+      .header h1 { font-size: 28px; }
+      .header p { font-size: 15px; }
+      .stat-num { font-size: 26px; }
+      .toolbar { padding: 16px 36px 12px; }
+      .q-title { font-size: 17.5px; }
+      .ans-content { font-size: 15.5px; line-height: 1.9; }
+      .ans-content pre { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-actions">
+    <div class="lang-toggle" role="tablist" aria-label="Language">
+      <button class="lang-btn active" data-lang="zh" role="tab">中文</button>
+      <button class="lang-btn" data-lang="en" role="tab">English</button>
+    </div>
+  </div>
+  <h1>
+    <span id="page-title-text">人工智能训练师 · 题库</span>
+    <span class="badge" id="page-badge">三级 · A 类补贴</span>
+  </h1>
+  <p id="page-subtitle">上海 A 类重点支持项目 · 在职补贴 2600 元 · 4-8 周备考路径</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="total-num">0</div><div class="stat-label" id="total-label">总题数</div></div>
+    <div class="stat done"><div class="stat-num" id="done-num">0</div><div class="stat-label" id="done-label">已掌握</div></div>
+    <div class="stat review"><div class="stat-num" id="review-num">0</div><div class="stat-label" id="review-label">需复习</div></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input class="search" id="search" placeholder="🔍 搜索题目或关键词,如 标注、Kappa、Recall、过拟合..." />
+  <nav class="categories" id="categories"></nav>
+</div>
+
+<main id="content"></main>
+
+<button class="top-btn" id="topBtn" title="回到顶部">↑</button>
+
+<script>
+/* ============================================================
+   字段定义:
+   - cat: 分类
+   - q: 题目
+   - tags: ['must'|'nice'|'hot'|'code'|'star']
+   - core: 核心要点 (HTML)
+   - detail: 详细展开 (HTML, 模板字符串)
+   - bonus: 加分回答 (HTML)
+   - pitfall: 容易踩坑 (HTML)
+   - en: { q, core, detail, bonus, pitfall } 英文版(可选)
+============================================================ */
+const QUESTIONS = [
+
+  /* ============ A. 基础概念 ============ */
+  {
+    cat: 'A. 基础概念',
+    q: 'AI / ML / DL / NLP 是什么关系?(送分题,但要答得有层次)',
+    tags: ['must', 'hot'],
+    core: '<strong>嵌套关系</strong>:AI ⊃ ML ⊃ DL。NLP 是<em>应用领域</em>(横向),不是 AI 的子集。每一层都更"聚焦"。',
+    detail: `
+      <p><strong>4 个概念的层次关系:</strong></p>
+      <table>
+        <tr><th>概念</th><th>全称</th><th>核心</th><th>例子</th></tr>
+        <tr><td><strong>AI</strong></td><td>人工智能</td><td>让机器有"智能"的<em>大概念</em></td><td>专家系统 / ChatGPT / 自动驾驶</td></tr>
+        <tr><td><strong>ML</strong></td><td>机器学习</td><td>让机器<em>自己学</em>(从数据)</td><td>垃圾邮件分类 / 推荐系统</td></tr>
+        <tr><td><strong>DL</strong></td><td>深度学习</td><td>用<em>神经网络</em>学(ML 的一种)</td><td>图像识别 / GPT / Stable Diffusion</td></tr>
+        <tr><td><strong>NLP</strong></td><td>自然语言处理</td><td>处理人类<em>语言</em>的应用领域</td><td>翻译 / 情感分析 / 对话</td></tr>
+      </table>
+      <p><strong>嵌套图:</strong></p>
+      <pre><code>AI(人工智能)
+ └── ML(机器学习)
+     ├── 监督学习
+     ├── 无监督学习
+     ├── 强化学习
+     └── DL(深度学习)
+         ├── CNN(图像)
+         ├── RNN/LSTM(序列)
+         └── Transformer(GPT/BERT)
+
+NLP / CV / 语音 / 推荐 ← 应用领域,横向</code></pre>
+      <p><strong>记忆口诀:</strong></p>
+      <ul>
+        <li><strong>AI</strong> = 让机器"<em>像人</em>"</li>
+        <li><strong>ML</strong> = 让机器"<em>自学</em>"</li>
+        <li><strong>DL</strong> = 让机器"<em>用脑学</em>"(神经网络)</li>
+        <li><strong>NLP</strong> = 让机器"<em>懂人话</em>"</li>
+      </ul>
+    `,
+    bonus: '加上一句:"<em>ChatGPT 既是 NLP 应用,也是 DL 模型,还属于生成式 AI(Generative AI)── 这就是为什么它能横扫概念</em>"── 答完面试官会眼前一亮。',
+    pitfall: '<strong>不要说 "AI = ChatGPT"</strong>。AI 是 60 多年的领域,ChatGPT 只是 2022 年的一个产品。混淆 → 显得没基础。',
+    en: {
+      q: 'What is the relationship between AI / ML / DL / NLP?',
+      core: '<strong>Nested</strong>: AI ⊃ ML ⊃ DL. NLP is an <em>application domain</em> (orthogonal), not a subset of AI.',
+      detail: `
+        <p><strong>4-layer hierarchy:</strong></p>
+        <table>
+          <tr><th>Term</th><th>Full Name</th><th>Core Idea</th><th>Example</th></tr>
+          <tr><td><strong>AI</strong></td><td>Artificial Intelligence</td><td>Making machines "intelligent"</td><td>Expert systems, ChatGPT, autonomous driving</td></tr>
+          <tr><td><strong>ML</strong></td><td>Machine Learning</td><td>Machines learning from data</td><td>Spam classification, recommendations</td></tr>
+          <tr><td><strong>DL</strong></td><td>Deep Learning</td><td>Learning with neural networks (subset of ML)</td><td>Image recognition, GPT, diffusion models</td></tr>
+          <tr><td><strong>NLP</strong></td><td>Natural Language Processing</td><td>Application domain for human language</td><td>Translation, sentiment, chatbots</td></tr>
+        </table>
+        <p><strong>Mnemonic:</strong></p>
+        <ul>
+          <li>AI = make machines "like humans"</li>
+          <li>ML = make machines "self-learn"</li>
+          <li>DL = "brain-based learning" (neural nets)</li>
+          <li>NLP = "language understanding"</li>
+        </ul>
+      `,
+      bonus: 'Add: "<em>ChatGPT is simultaneously an NLP application, a DL model, AND generative AI — that\'s why it spans all concepts.</em>" Interviewers love this kind of holistic answer.',
+      pitfall: '<strong>Don\'t say "AI = ChatGPT"</strong>. AI is a 60+ year field; ChatGPT is one product from 2022. Mixing them up signals lack of fundamentals.'
+    }
+  },
+
+  {
+    cat: 'A. 基础概念',
+    q: '监督学习 vs 无监督学习 vs 强化学习,分别是什么?',
+    tags: ['must'],
+    core: '<strong>看有没有"标签"</strong>:有标签 = 监督;没标签 = 无监督;靠"环境奖励"自己学 = 强化。',
+    detail: `
+      <table>
+        <tr><th></th><th>监督学习</th><th>无监督学习</th><th>强化学习</th></tr>
+        <tr><td><strong>有标签?</strong></td><td>✅ 有</td><td>❌ 没有</td><td>⚠️ 有"奖励信号"</td></tr>
+        <tr><td><strong>核心任务</strong></td><td>分类 / 回归</td><td>聚类 / 降维</td><td>决策 / 控制</td></tr>
+        <tr><td><strong>例子</strong></td><td>垃圾邮件分类、房价预测</td><td>用户分群、PCA</td><td>AlphaGo、推荐系统、机器人</td></tr>
+        <tr><td><strong>典型算法</strong></td><td>LR / 决策树 / 随机森林 / 神经网络</td><td>K-Means / DBSCAN / PCA</td><td>Q-Learning / PPO / DQN</td></tr>
+        <tr><td><strong>数据成本</strong></td><td>高(要标注)</td><td>低</td><td>中(要模拟环境)</td></tr>
+      </table>
+      <p><strong>生活类比:</strong></p>
+      <ul>
+        <li><strong>监督</strong>:有老师批改的作业 ── 错了告诉你正确答案</li>
+        <li><strong>无监督</strong>:扔给你一堆照片 ── 自己分类,没人告诉你对错</li>
+        <li><strong>强化</strong>:玩游戏 ── 通关有分数,死了扣分,自己摸索策略</li>
+      </ul>
+      <p><strong>还有半监督学习</strong>:少量标注 + 大量未标注数据,介于监督和无监督之间(实际工业界常用)。</p>
+    `,
+    bonus: '<strong>金句</strong>:"<em>RLHF(用人类反馈训练 ChatGPT)就是把"监督学习 + 强化学习"结合,这是现代 LLM 的核心范式</em>" ── 一句话把基础概念跟前沿挂钩。',
+    pitfall: '别说"无监督就是没用数据"。无监督<em>也要数据</em>,只是<em>不要标签</em>。'
+  },
+
+  /* ============ B. 数据标注 ============ */
+  {
+    cat: 'B. 数据标注',
+    q: 'Cohen\'s Kappa 是什么?它解决了什么问题?',
+    tags: ['must', 'code'],
+    core: '<strong>衡量两个标注员的一致性</strong>,扣除了"<em>瞎猜也可能一致</em>"的部分。比单纯算准确率更靠谱。Kappa > 0.8 优秀 / > 0.6 可接受。',
+    detail: `
+      <p><strong>为什么需要 Kappa,不直接算准确率?</strong></p>
+      <p>假设两个标注员对 100 张"猫狗图"分类,巧合一致 = 准确率 100%。但 ── 如果他们都<em>盲猜</em>,理论上也有 50% 一致(都猜猫 25% × 25% + 都猜狗 25% × 25% = 12.5%,加上各种巧合)。</p>
+      <p>普通准确率 = "实际一致的比例"
+      Cohen's Kappa = "<em>实际一致 - 随机巧合一致</em>" / "1 - 随机巧合一致"</p>
+      <p><strong>公式:</strong></p>
+      <pre><code>κ = (P_o - P_e) / (1 - P_e)
+
+P_o = 观测一致率 (实际两人一致的比例)
+P_e = 期望一致率 (假设独立,纯巧合一致的比例)</code></pre>
+      <p><strong>取值范围:</strong></p>
+      <table>
+        <tr><th>Kappa 值</th><th>含义</th></tr>
+        <tr><td>1.0</td><td>完全一致</td></tr>
+        <tr><td>0.8 ~ 1.0</td><td>优秀 ⭐</td></tr>
+        <tr><td>0.6 ~ 0.8</td><td>可接受</td></tr>
+        <tr><td>0.4 ~ 0.6</td><td>一般</td></tr>
+        <tr><td>0.2 ~ 0.4</td><td>差</td></tr>
+        <tr><td>< 0.2</td><td>几乎随机</td></tr>
+        <tr><td>< 0</td><td>比随机还糟(规则有问题)</td></tr>
+      </table>
+      <p><strong>具体计算例子</strong>:</p>
+      <p>两个标注员标 100 张图,标注结果:</p>
+      <pre><code>           标注员B 猫    标注员B 狗
+标注员A 猫:    50          5
+标注员A 狗:    10          35
+
+P_o = (50 + 35) / 100 = 0.85
+A 标"猫"的概率 = 55/100 = 0.55, B 标"猫"的概率 = 60/100 = 0.60
+A 标"狗"的概率 = 0.45, B 标"狗"的概率 = 0.40
+P_e = 0.55*0.60 + 0.45*0.40 = 0.33 + 0.18 = 0.51
+κ = (0.85 - 0.51) / (1 - 0.51) = 0.34 / 0.49 ≈ 0.69</code></pre>
+      <p>结论:Kappa ≈ 0.69,<em>可接受但不优秀</em>。</p>
+      <p><strong>多人标注用 Fleiss' Kappa</strong>(类似公式,扩展到 ≥ 3 人)。</p>
+    `,
+    bonus: '<strong>实战经验</strong>:"<em>我在做数据标注质量管理时,会先让 2-3 个标注员标 100 条样本,算 Cohen\'s Kappa,如果 < 0.6 就说明标注规范不清晰,要重新培训 ── 而不是怀疑标注员能力。</em>"',
+    pitfall: '<strong>不要混淆 Cohen\'s Kappa 和 Accuracy</strong>。Accuracy 不扣除"巧合一致",Kappa 才扣除。两个指标看似都在测"一致性",但严格度差很多。'
+  },
+
+  /* ============ C. 算法 & 模型 ============ */
+  {
+    cat: 'C. 算法 & 模型',
+    q: 'Precision / Recall / F1 是什么? 什么时候应该看哪个?',
+    tags: ['must', 'hot'],
+    core: '<strong>分类任务的 3 个核心指标</strong>。Precision = "我说是的里有多少真是";Recall = "真是的里我抓到多少";F1 = 两者的调和平均。<em>正负样本不平衡时,看 F1 / Recall,千万不看 Accuracy。</em>',
+    detail: `
+      <p><strong>从混淆矩阵讲起:</strong></p>
+      <table>
+        <tr><th></th><th>预测为正 (P)</th><th>预测为负 (N)</th></tr>
+        <tr><th>真实为正</th><td><strong>TP</strong> (真阳)</td><td><strong>FN</strong> (假阴) ← 漏报</td></tr>
+        <tr><th>真实为负</th><td><strong>FP</strong> (假阳) ← 误报</td><td><strong>TN</strong> (真阴)</td></tr>
+      </table>
+      <p><strong>4 个指标:</strong></p>
+      <ul>
+        <li><strong>Accuracy</strong> = (TP + TN) / 全部 ── "总共猜对了多少"</li>
+        <li><strong>Precision</strong> = TP / (TP + FP) ── "<em>我说是阳性的里有多少真是</em>"</li>
+        <li><strong>Recall</strong> = TP / (TP + FN) ── "<em>真阳性的里我抓到了多少</em>"(也叫 Sensitivity / 灵敏度)</li>
+        <li><strong>F1</strong> = 2 × P × R / (P + R) ── Precision 和 Recall 的<em>调和平均</em></li>
+      </ul>
+      <p><strong>怎么选?看你的业务"代价":</strong></p>
+      <table>
+        <tr><th>场景</th><th>重点</th><th>原因</th></tr>
+        <tr><td><strong>癌症筛查</strong></td><td>Recall</td><td>漏诊 (FN) 比误诊 (FP) 严重</td></tr>
+        <tr><td><strong>垃圾邮件</strong></td><td>Precision</td><td>把正常邮件判成垃圾 (FP) 比漏几封垃圾邮件严重</td></tr>
+        <tr><td><strong>司法判决</strong></td><td>Precision</td><td>"宁可放过,不可冤枉"</td></tr>
+        <tr><td><strong>反欺诈</strong></td><td>F1 / Recall</td><td>欺诈样本极少 (1%),要漏报少 + 误报合理</td></tr>
+        <tr><td><strong>类别均衡的常规分类</strong></td><td>Accuracy / F1</td><td>没有明显代价偏向</td></tr>
+      </table>
+      <p><strong>为什么不平衡数据不看 Accuracy?</strong></p>
+      <blockquote>
+        假设欺诈样本只占 1%。模型"<em>全部预测为非欺诈</em>" → Accuracy = 99% ✅(看着好牛)<br>
+        但 Recall = 0% ❌(一个欺诈都没抓到)<br>
+        → Accuracy 是骗人的,必须看 Recall。
+      </blockquote>
+      <p><strong>F1 为什么是调和平均?</strong></p>
+      <p>算术平均 (P+R)/2 会被极端值"拉平"。比如 P=1, R=0.01,算术平均=0.5,看着不错;但调和平均 F1 ≈ 0.02,马上暴露问题。<em>F1 强迫你两个指标都不能差</em>。</p>
+      <p><strong>其他相关:</strong></p>
+      <ul>
+        <li><strong>F-beta</strong> = (1+β²) × P × R / (β²P + R),β > 1 偏向 Recall,β < 1 偏向 Precision</li>
+        <li><strong>ROC / AUC</strong> = 综合不同阈值下的表现,Recall 对 FPR 的曲线</li>
+        <li><strong>PR Curve</strong> = 不平衡数据上比 ROC 更敏感</li>
+      </ul>
+    `,
+    bonus: '<strong>实战金句</strong>:"<em>遇到不平衡数据,我从不只看 Accuracy。先看 PR 曲线找最佳阈值,再用 F1 衡量,最后根据业务把"漏报/误报"权重换算到 F-beta。</em>" ── 体现你有工程经验,不是死记公式。',
+    pitfall: '<strong>2 个常见错</strong>:<br>① 把 Precision 和 Recall 记反 ── 记忆法:<em>P 是"挑出来的"里有多少真,R 是"真的"里挑出来多少</em>。<br>② 不平衡数据上只看 Accuracy ── <em>99% 都是经典陷阱题</em>。'
+  },
+
+  /* ============ D. 训练流程 ============ */
+  {
+    cat: 'D. 训练流程',
+    q: '什么是过拟合和欠拟合? 怎么判断?怎么解决?',
+    tags: ['must', 'hot'],
+    core: '<strong>看训练集和验证集的差距</strong>。两个都差 = 欠拟合(模型太弱);训练集好、验证集差 = 过拟合(模型太"死记硬背")。',
+    detail: `
+      <p><strong>判断表:</strong></p>
+      <table>
+        <tr><th></th><th>训练集表现</th><th>验证集表现</th><th>结论</th></tr>
+        <tr><td>欠拟合</td><td>差</td><td>差</td><td>模型太简单,学不会</td></tr>
+        <tr><td><strong>正常</strong></td><td>好</td><td>好 (差距小)</td><td>✅ 这是目标</td></tr>
+        <tr><td><strong>过拟合</strong></td><td>很好</td><td>差</td><td>模型"背"住了训练集,没学到规律</td></tr>
+      </table>
+      <p><strong>可视化(经典 Loss 曲线):</strong></p>
+      <pre><code>欠拟合:  train loss ━━━━━  (高位平稳)
+        val loss   ━━━━━  (高位平稳)
+        → 两条线都高,差距小
+
+正常:    train loss \\___    (下降到合理)
+        val loss   \\___    (下降到合理)
+        → 两条线都低,差距小
+
+过拟合:  train loss \\___    (持续下降)
+        val loss   \\_/⌒    (先降后升)
+        → train 持续降, val 触底反弹</code></pre>
+      <p><strong>过拟合 6 大解决方案:</strong></p>
+      <ol>
+        <li><strong>更多数据</strong> ── 最有效但最贵</li>
+        <li><strong>数据增强</strong>(Data Augmentation)── 旋转/裁剪/翻转/加噪</li>
+        <li><strong>正则化</strong>(L1 / L2)── 限制参数大小,逼模型简单</li>
+        <li><strong>Dropout</strong> ── 训练时随机"丢弃"神经元,逼模型不依赖个别特征</li>
+        <li><strong>Early Stopping</strong> ── 看到验证集 loss 开始上升就停训练</li>
+        <li><strong>减小模型容量</strong> ── 层数 / 神经元数变少</li>
+      </ol>
+      <p><strong>欠拟合 4 大解决方案:</strong></p>
+      <ol>
+        <li><strong>增大模型容量</strong> ── 层数 / 神经元数变多</li>
+        <li><strong>训练更久</strong> ── 增加 epoch 数</li>
+        <li><strong>添加特征</strong> ── 特征工程,引入有用信息</li>
+        <li><strong>减少正则化</strong> ── L1/L2/Dropout 调小</li>
+      </ol>
+      <p><strong>偏差-方差权衡(Bias-Variance Tradeoff):</strong></p>
+      <table>
+        <tr><th></th><th>欠拟合</th><th>过拟合</th></tr>
+        <tr><td><strong>偏差 (Bias)</strong></td><td>高 ❌</td><td>低 ✅</td></tr>
+        <tr><td><strong>方差 (Variance)</strong></td><td>低 ✅</td><td>高 ❌</td></tr>
+      </table>
+      <p>目标是<em>同时降低偏差和方差</em>,但通常此消彼长 ── 这就是"权衡"。</p>
+    `,
+    bonus: '<strong>面试金句</strong>:"<em>我看到训练 loss 一路降但验证 loss 触底反弹,我第一反应是 Early Stopping + 加 Dropout。如果数据少,优先做数据增强而不是改模型 ── 模型升级是最后的选择。</em>" ── 体现你按"成本-效果"排序的工程思维。',
+    pitfall: '<strong>3 个常见误区:</strong><br>① "我训练集 99% 就是好模型" ── <em>错</em>,可能是过拟合<br>② "训练 100 个 epoch 总比 10 个好" ── <em>错</em>,过头会过拟合<br>③ "Dropout 越大越好" ── <em>错</em>,通常 0.2-0.5 合适,> 0.7 反而欠拟合'
+  }
+
+];
+
+const I18N = {
+  zh: {
+    htmlLang: 'zh-CN',
+    pageTitle: '人工智能训练师 · 题库 · 上海 A 类补贴',
+    headerTitle: '人工智能训练师 · 题库',
+    headerBadge: '三级 · A 类补贴',
+    headerSubtitle: '上海 A 类重点支持项目 · 在职补贴 2600 元 · 4-8 周备考路径',
+    statTotal: '总题数',
+    statDone: '已掌握',
+    statReview: '需复习',
+    searchPlaceholder: '🔍 搜索题目或关键词,如 标注、Kappa、Recall、过拟合...',
+    catAll: '全部',
+    coreLabel: '💡 核心要点',
+    detailLabel: '📖 详细展开',
+    bonusLabel: '⭐ 加分回答',
+    pitfallLabel: '⚠️ 容易踩坑',
+    btnDone: '标记已掌握',
+    btnDoneActive: '✓ 已掌握',
+    btnReview: '标记待复习',
+    btnReviewActive: '◷ 待复习',
+    btnReset: '清除',
+    emptySearchTitle: (cat, kw) => `在「${cat}」中没有匹配「${kw}」的题目 🔍`,
+    emptySearchHint: '试试切换到「全部」或换个关键词',
+    emptyClearBtn: '清除搜索',
+    emptyNoQ: '该分类下暂无题目',
+    emptyNoEnQ: '英文版本正在补全中。请切换到「中文」查看完整内容。',
+    topBtnTitle: '回到顶部',
+    tagLabel: { must: '必考', nice: '加分', hot: '热门', code: '手写', star: 'STAR' }
+  },
+  en: {
+    htmlLang: 'en',
+    pageTitle: 'AI Trainer Certification · Question Bank · Shanghai Class-A Subsidy',
+    headerTitle: 'AI Trainer · Question Bank',
+    headerBadge: 'Level 3 · Class-A Subsidy',
+    headerSubtitle: 'Shanghai key-support project · 2600 RMB subsidy · 4-8 week prep path',
+    statTotal: 'Total',
+    statDone: 'Mastered',
+    statReview: 'To Review',
+    searchPlaceholder: '🔍 Search topics: labeling, Kappa, Recall, overfitting...',
+    catAll: 'All',
+    coreLabel: '💡 Core Points',
+    detailLabel: '📖 Deep Dive',
+    bonusLabel: '⭐ Bonus Answer',
+    pitfallLabel: '⚠️ Common Pitfalls',
+    btnDone: 'Mark Mastered',
+    btnDoneActive: '✓ Mastered',
+    btnReview: 'Mark for Review',
+    btnReviewActive: '◷ To Review',
+    btnReset: 'Clear',
+    emptySearchTitle: (cat, kw) => `No questions matching "${kw}" in "${cat}" 🔍`,
+    emptySearchHint: 'Try switching to "All" or different keywords',
+    emptyClearBtn: 'Clear Search',
+    emptyNoQ: 'No questions in this category yet',
+    emptyNoEnQ: 'English translations are being added. Switch to 中文 for full content.',
+    topBtnTitle: 'Back to top',
+    tagLabel: { must: 'Must', nice: 'Bonus', hot: 'Hot', code: 'Coding', star: 'STAR' }
+  }
+};
+
+const CAT_I18N = {
+  'A. 基础概念':         'A. Fundamentals',
+  'B. 数据标注':         'B. Data Labeling',
+  'C. 算法 & 模型':       'C. Algorithms & Models',
+  'D. 训练流程':         'D. Training Workflow',
+  'E. AI 伦理 & 应用':   'E. AI Ethics & Applications',
+  'F. 实操题':           'F. Hands-on'
+};
+
+/* ============================================================
+   渲染逻辑
+============================================================ */
+const STORAGE_KEY = 'ai-trainer-cert-progress-v1';
+const LANG_KEY = 'ai-trainer-cert-lang-v1';
+const progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let currentLang = localStorage.getItem(LANG_KEY) || 'zh';
+if (currentLang !== 'zh' && currentLang !== 'en') currentLang = 'zh';
+
+function t() { return I18N[currentLang]; }
+function catLabel(cat) {
+  return currentLang === 'en' ? (CAT_I18N[cat] || cat) : cat;
+}
+
+function getView(q) {
+  if (currentLang === 'en' && q.en) {
+    return {
+      cat: q.en.cat || CAT_I18N[q.cat] || q.cat,
+      q: q.en.q != null ? q.en.q : q.q,
+      core: q.en.core != null ? q.en.core : '',
+      detail: q.en.detail != null ? q.en.detail : '',
+      bonus: q.en.bonus != null ? q.en.bonus : '',
+      pitfall: q.en.pitfall != null ? q.en.pitfall : '',
+      tags: q.tags || []
+    };
+  }
+  return {
+    cat: q.cat,
+    q: q.q,
+    core: q.core || '',
+    detail: q.detail || '',
+    bonus: q.bonus || '',
+    pitfall: q.pitfall || '',
+    tags: q.tags || []
+  };
+}
+
+function visibleQuestions() {
+  return QUESTIONS
+    .map((q, i) => ({ q, idx: i }))
+    .filter(({ q }) => currentLang === 'zh' || !!q.en);
+}
+
+function categoriesList() {
+  const map = new Map();
+  visibleQuestions().forEach(({ q }) => map.set(q.cat, (map.get(q.cat) || 0) + 1));
+  return Array.from(map.entries());
+}
+
+let activeCat = 'all';
+let keyword = '';
+
+function applyStaticI18n() {
+  const dict = t();
+  document.documentElement.lang = dict.htmlLang;
+  document.title = dict.pageTitle;
+  document.getElementById('page-title-text').textContent = dict.headerTitle;
+  document.getElementById('page-badge').textContent = dict.headerBadge;
+  document.getElementById('page-subtitle').textContent = dict.headerSubtitle;
+  document.getElementById('total-label').textContent = dict.statTotal;
+  document.getElementById('done-label').textContent = dict.statDone;
+  document.getElementById('review-label').textContent = dict.statReview;
+  document.getElementById('search').placeholder = dict.searchPlaceholder;
+  document.getElementById('topBtn').title = dict.topBtnTitle;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+  });
+}
+
+function render() {
+  applyStaticI18n();
+  const dict = t();
+  const cats = categoriesList();
+  const visible = visibleQuestions();
+  const total = visible.length;
+  const visibleIdxSet = new Set(visible.map(v => v.idx));
+  const doneCount = Object.entries(progress)
+    .filter(([k, v]) => v === 'done' && visibleIdxSet.has(Number(k))).length;
+  const reviewCount = Object.entries(progress)
+    .filter(([k, v]) => v === 'review' && visibleIdxSet.has(Number(k))).length;
+  document.getElementById('total-num').textContent = total;
+  document.getElementById('done-num').textContent = doneCount;
+  document.getElementById('review-num').textContent = reviewCount;
+
+  const navEl = document.getElementById('categories');
+  navEl.innerHTML = '';
+  navEl.appendChild(createCatBtn('all', dict.catAll, total));
+  cats.forEach(([cat, count]) => navEl.appendChild(createCatBtn(cat, catLabel(cat), count)));
+
+  const filtered = visible
+    .map(({ q, idx }) => ({ ...getView(q), idx, _origCat: q.cat }))
+    .filter(v => (activeCat === 'all' || v._origCat === activeCat))
+    .filter(v => {
+      if (!keyword) return true;
+      const k = keyword.toLowerCase();
+      return v.q.toLowerCase().includes(k)
+        || v.cat.toLowerCase().includes(k)
+        || (v.core || '').toLowerCase().includes(k)
+        || (v.detail || '').toLowerCase().includes(k);
+    });
+
+  const content = document.getElementById('content');
+  content.innerHTML = '';
+
+  if (filtered.length === 0) {
+    const catShown = activeCat === 'all'
+      ? (currentLang === 'en' ? 'all categories' : '所有分类')
+      : catLabel(activeCat);
+    if (keyword) {
+      content.innerHTML = `
+        <div class="empty">
+          <div class="empty-title">${dict.emptySearchTitle(catShown, keyword)}</div>
+          <div class="empty-hint">${dict.emptySearchHint}</div>
+          <button class="clear-search-btn" id="clearSearchBtn">${dict.emptyClearBtn}</button>
+        </div>`;
+      document.getElementById('clearSearchBtn').onclick = () => {
+        keyword = '';
+        document.getElementById('search').value = '';
+        render();
+      };
+    } else if (currentLang === 'en' && visible.length === 0) {
+      content.innerHTML = `<div class="empty"><div class="empty-title">${dict.emptyNoEnQ}</div></div>`;
+    } else {
+      content.innerHTML = `<div class="empty"><div class="empty-title">${dict.emptyNoQ}</div></div>`;
+    }
+    return;
+  }
+
+  let currentGroup = '';
+  filtered.forEach((v) => {
+    if (v._origCat !== currentGroup) {
+      currentGroup = v._origCat;
+      const title = document.createElement('div');
+      title.className = 'group-title';
+      title.textContent = v.cat;
+      content.appendChild(title);
+    }
+    content.appendChild(buildCard(v));
+  });
+}
+
+function createCatBtn(key, label, count) {
+  const btn = document.createElement('button');
+  btn.className = 'cat-btn' + (activeCat === key ? ' active' : '');
+  btn.innerHTML = label + '<span class="count">' + count + '</span>';
+  btn.onclick = () => {
+    activeCat = key;
+    keyword = '';
+    document.getElementById('search').value = '';
+    render();
+    window.scrollTo({top: 0, behavior:'smooth'});
+  };
+  return btn;
+}
+
+function buildCard(v) {
+  const dict = t();
+  const card = document.createElement('div');
+  const state = progress[v.idx];
+  card.className = 'qcard' + (state === 'done' ? ' done' : '');
+
+  const tagsHtml = (v.tags || []).map(tg =>
+    `<span class="tag ${tg}">${dict.tagLabel[tg] || tg}</span>`).join('');
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="q-num">${String(v.idx + 1).padStart(2, '0')}</div>
+      <div class="q-title-wrap">
+        <div class="q-title">${v.q}</div>
+        <div class="q-tags">${tagsHtml}</div>
+      </div>
+      <div class="q-icon">▸</div>
+    </div>
+    <div class="q-body">
+      ${v.core ? `<div class="ans-block">
+        <div class="ans-label">${dict.coreLabel}</div>
+        <div class="ans-content">${v.core}</div>
+      </div>` : ''}
+      ${v.detail ? `<div class="ans-block">
+        <div class="ans-label">${dict.detailLabel}</div>
+        <div class="ans-content">${v.detail}</div>
+      </div>` : ''}
+      ${v.bonus ? `<div class="ans-block">
+        <div class="ans-label bonus">${dict.bonusLabel}</div>
+        <div class="ans-content">${v.bonus}</div>
+      </div>` : ''}
+      ${v.pitfall ? `<div class="ans-block">
+        <div class="ans-label pitfall">${dict.pitfallLabel}</div>
+        <div class="ans-content">${v.pitfall}</div>
+      </div>` : ''}
+      <div class="action-row">
+        <button class="action-btn ${state === 'done' ? 'done' : ''}" data-action="done" data-idx="${v.idx}">
+          ${state === 'done' ? dict.btnDoneActive : dict.btnDone}
+        </button>
+        <button class="action-btn ${state === 'review' ? 'review' : ''}" data-action="review" data-idx="${v.idx}">
+          ${state === 'review' ? dict.btnReviewActive : dict.btnReview}
+        </button>
+        <button class="action-btn" data-action="reset" data-idx="${v.idx}">${dict.btnReset}</button>
+      </div>
+    </div>
+  `;
+
+  card.querySelector('.q-head').onclick = () => card.classList.toggle('expanded');
+
+  card.querySelectorAll('.action-btn').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const action = btn.dataset.action;
+      const idx = Number(btn.dataset.idx);
+      if (action === 'reset') {
+        delete progress[idx];
+      } else {
+        progress[idx] = action;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      render();
+    };
+  });
+
+  return card;
+}
+
+/* ============================================================
+   事件绑定
+============================================================ */
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.onclick = () => {
+    const next = btn.dataset.lang;
+    if (next === currentLang) return;
+    currentLang = next;
+    localStorage.setItem(LANG_KEY, currentLang);
+    render();
+  };
+});
+
+document.getElementById('search').addEventListener('input', (e) => {
+  keyword = e.target.value.trim();
+  render();
+});
+
+document.getElementById('topBtn').onclick = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('topBtn');
+  btn.classList.toggle('show', window.scrollY > 300);
+});
+
+/* 初次渲染 */
+render();
+</script>
+
+</body>
+</html>
