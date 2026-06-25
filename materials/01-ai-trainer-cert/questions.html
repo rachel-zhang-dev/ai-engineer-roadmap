@@ -46,29 +46,6 @@
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px 10px;
-      position: relative;
-    }
-    .header-actions {
-      position: absolute; top: 12px; right: 14px;
-      display: flex; gap: 8px; align-items: center;
-    }
-    .lang-toggle {
-      display: inline-flex; gap: 0;
-      background: var(--panel-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px;
-      box-shadow: 0 1px 2px rgba(15,23,42,.04);
-    }
-    .lang-btn {
-      padding: 4px 10px; border-radius: 999px;
-      background: transparent; border: none;
-      color: var(--text-muted); font-size: 11.5px; font-weight: 500;
-      cursor: pointer; transition: all .15s ease;
-      letter-spacing: .2px;
-    }
-    .lang-btn:hover { color: var(--text); }
-    .lang-btn.active {
-      background: var(--accent-strong); color: #fff;
-      box-shadow: 0 1px 3px rgba(37,99,235,.25);
     }
     .toolbar {
       position: sticky; top: 0; z-index: 50;
@@ -81,7 +58,6 @@
       font-size: 17px; color: var(--accent); margin-bottom: 4px;
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
       line-height: 1.3;
-      padding-right: 110px;
     }
     .header h1 .badge {
       font-size: 10px; padding: 2px 6px; border-radius: 4px;
@@ -297,9 +273,7 @@
       html, body { font-size: 16px; line-height: 1.75; }
       main { max-width: 900px; padding: 28px 28px 100px; }
       .header { padding: 22px 28px 16px; }
-      .header-actions { top: 18px; right: 24px; gap: 10px; }
-      .lang-btn { padding: 5px 14px; font-size: 13px; }
-      .header h1 { font-size: 24px; gap: 10px; padding-right: 160px; }
+      .header h1 { font-size: 24px; gap: 10px; }
       .header h1 .badge { font-size: 12px; padding: 3px 9px; }
       .header p { font-size: 14px; margin-bottom: 14px; }
       .stats { gap: 12px; margin-bottom: 14px; }
@@ -351,22 +325,16 @@
 <body>
 
 <header class="header">
-  <div class="header-actions">
-    <div class="lang-toggle" role="tablist" aria-label="Language">
-      <button class="lang-btn active" data-lang="zh" role="tab">中文</button>
-      <button class="lang-btn" data-lang="en" role="tab">English</button>
-    </div>
-  </div>
   <h1>
-    <span id="page-title-text">人工智能训练师 · 题库</span>
-    <span class="badge" id="page-badge">三级 · A 类补贴</span>
+    <span>人工智能训练师 · 题库</span>
+    <span class="badge">三级 · A 类补贴</span>
   </h1>
-  <p id="page-subtitle">上海 A 类重点支持项目 · 在职补贴 2600 元 · 4-8 周备考路径</p>
+  <p>上海 A 类重点支持项目 · 在职补贴 2600 元 · 4-8 周备考路径</p>
 
   <div class="stats">
-    <div class="stat"><div class="stat-num" id="total-num">0</div><div class="stat-label" id="total-label">总题数</div></div>
-    <div class="stat done"><div class="stat-num" id="done-num">0</div><div class="stat-label" id="done-label">已掌握</div></div>
-    <div class="stat review"><div class="stat-num" id="review-num">0</div><div class="stat-label" id="review-label">需复习</div></div>
+    <div class="stat"><div class="stat-num" id="total-num">0</div><div class="stat-label">总题数</div></div>
+    <div class="stat done"><div class="stat-num" id="done-num">0</div><div class="stat-label">已掌握</div></div>
+    <div class="stat review"><div class="stat-num" id="review-num">0</div><div class="stat-label">需复习</div></div>
   </div>
 </header>
 
@@ -389,7 +357,6 @@
    - detail: 详细展开 (HTML, 模板字符串)
    - bonus: 加分回答 (HTML)
    - pitfall: 容易踩坑 (HTML)
-   - en: { q, core, detail, bonus, pitfall } 英文版(可选)
 ============================================================ */
 const QUESTIONS = [
 
@@ -429,30 +396,7 @@ NLP / CV / 语音 / 推荐 ← 应用领域,横向</code></pre>
       </ul>
     `,
     bonus: '加上一句:"<em>ChatGPT 既是 NLP 应用,也是 DL 模型,还属于生成式 AI(Generative AI)── 这就是为什么它能横扫概念</em>"── 答完面试官会眼前一亮。',
-    pitfall: '<strong>不要说 "AI = ChatGPT"</strong>。AI 是 60 多年的领域,ChatGPT 只是 2022 年的一个产品。混淆 → 显得没基础。',
-    en: {
-      q: 'What is the relationship between AI / ML / DL / NLP?',
-      core: '<strong>Nested</strong>: AI ⊃ ML ⊃ DL. NLP is an <em>application domain</em> (orthogonal), not a subset of AI.',
-      detail: `
-        <p><strong>4-layer hierarchy:</strong></p>
-        <table>
-          <tr><th>Term</th><th>Full Name</th><th>Core Idea</th><th>Example</th></tr>
-          <tr><td><strong>AI</strong></td><td>Artificial Intelligence</td><td>Making machines "intelligent"</td><td>Expert systems, ChatGPT, autonomous driving</td></tr>
-          <tr><td><strong>ML</strong></td><td>Machine Learning</td><td>Machines learning from data</td><td>Spam classification, recommendations</td></tr>
-          <tr><td><strong>DL</strong></td><td>Deep Learning</td><td>Learning with neural networks (subset of ML)</td><td>Image recognition, GPT, diffusion models</td></tr>
-          <tr><td><strong>NLP</strong></td><td>Natural Language Processing</td><td>Application domain for human language</td><td>Translation, sentiment, chatbots</td></tr>
-        </table>
-        <p><strong>Mnemonic:</strong></p>
-        <ul>
-          <li>AI = make machines "like humans"</li>
-          <li>ML = make machines "self-learn"</li>
-          <li>DL = "brain-based learning" (neural nets)</li>
-          <li>NLP = "language understanding"</li>
-        </ul>
-      `,
-      bonus: 'Add: "<em>ChatGPT is simultaneously an NLP application, a DL model, AND generative AI — that\'s why it spans all concepts.</em>" Interviewers love this kind of holistic answer.',
-      pitfall: '<strong>Don\'t say "AI = ChatGPT"</strong>. AI is a 60+ year field; ChatGPT is one product from 2022. Mixing them up signals lack of fundamentals.'
-    }
+    pitfall: '<strong>不要说 "AI = ChatGPT"</strong>。AI 是 60 多年的领域,ChatGPT 只是 2022 年的一个产品。混淆 → 显得没基础。'
   },
 
   {
@@ -630,166 +574,47 @@ P_e = 0.55*0.60 + 0.45*0.40 = 0.33 + 0.18 = 0.51
 
 ];
 
-const I18N = {
-  zh: {
-    htmlLang: 'zh-CN',
-    pageTitle: '人工智能训练师 · 题库 · 上海 A 类补贴',
-    headerTitle: '人工智能训练师 · 题库',
-    headerBadge: '三级 · A 类补贴',
-    headerSubtitle: '上海 A 类重点支持项目 · 在职补贴 2600 元 · 4-8 周备考路径',
-    statTotal: '总题数',
-    statDone: '已掌握',
-    statReview: '需复习',
-    searchPlaceholder: '🔍 搜索题目或关键词,如 标注、Kappa、Recall、过拟合...',
-    catAll: '全部',
-    coreLabel: '💡 核心要点',
-    detailLabel: '📖 详细展开',
-    bonusLabel: '⭐ 加分回答',
-    pitfallLabel: '⚠️ 容易踩坑',
-    btnDone: '标记已掌握',
-    btnDoneActive: '✓ 已掌握',
-    btnReview: '标记待复习',
-    btnReviewActive: '◷ 待复习',
-    btnReset: '清除',
-    emptySearchTitle: (cat, kw) => `在「${cat}」中没有匹配「${kw}」的题目 🔍`,
-    emptySearchHint: '试试切换到「全部」或换个关键词',
-    emptyClearBtn: '清除搜索',
-    emptyNoQ: '该分类下暂无题目',
-    emptyNoEnQ: '英文版本正在补全中。请切换到「中文」查看完整内容。',
-    topBtnTitle: '回到顶部',
-    tagLabel: { must: '必考', nice: '加分', hot: '热门', code: '手写', star: 'STAR' }
-  },
-  en: {
-    htmlLang: 'en',
-    pageTitle: 'AI Trainer Certification · Question Bank · Shanghai Class-A Subsidy',
-    headerTitle: 'AI Trainer · Question Bank',
-    headerBadge: 'Level 3 · Class-A Subsidy',
-    headerSubtitle: 'Shanghai key-support project · 2600 RMB subsidy · 4-8 week prep path',
-    statTotal: 'Total',
-    statDone: 'Mastered',
-    statReview: 'To Review',
-    searchPlaceholder: '🔍 Search topics: labeling, Kappa, Recall, overfitting...',
-    catAll: 'All',
-    coreLabel: '💡 Core Points',
-    detailLabel: '📖 Deep Dive',
-    bonusLabel: '⭐ Bonus Answer',
-    pitfallLabel: '⚠️ Common Pitfalls',
-    btnDone: 'Mark Mastered',
-    btnDoneActive: '✓ Mastered',
-    btnReview: 'Mark for Review',
-    btnReviewActive: '◷ To Review',
-    btnReset: 'Clear',
-    emptySearchTitle: (cat, kw) => `No questions matching "${kw}" in "${cat}" 🔍`,
-    emptySearchHint: 'Try switching to "All" or different keywords',
-    emptyClearBtn: 'Clear Search',
-    emptyNoQ: 'No questions in this category yet',
-    emptyNoEnQ: 'English translations are being added. Switch to 中文 for full content.',
-    topBtnTitle: 'Back to top',
-    tagLabel: { must: 'Must', nice: 'Bonus', hot: 'Hot', code: 'Coding', star: 'STAR' }
-  }
-};
-
-const CAT_I18N = {
-  'A. 基础概念':         'A. Fundamentals',
-  'B. 数据标注':         'B. Data Labeling',
-  'C. 算法 & 模型':       'C. Algorithms & Models',
-  'D. 训练流程':         'D. Training Workflow',
-  'E. AI 伦理 & 应用':   'E. AI Ethics & Applications',
-  'F. 实操题':           'F. Hands-on'
+/* 标签文案 */
+const TAG_LABELS = {
+  must: '必考',
+  nice: '加分',
+  hot: '热门',
+  code: '手写',
+  star: 'STAR'
 };
 
 /* ============================================================
    渲染逻辑
 ============================================================ */
 const STORAGE_KEY = 'ai-trainer-cert-progress-v1';
-const LANG_KEY = 'ai-trainer-cert-lang-v1';
 const progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-let currentLang = localStorage.getItem(LANG_KEY) || 'zh';
-if (currentLang !== 'zh' && currentLang !== 'en') currentLang = 'zh';
-
-function t() { return I18N[currentLang]; }
-function catLabel(cat) {
-  return currentLang === 'en' ? (CAT_I18N[cat] || cat) : cat;
-}
-
-function getView(q) {
-  if (currentLang === 'en' && q.en) {
-    return {
-      cat: q.en.cat || CAT_I18N[q.cat] || q.cat,
-      q: q.en.q != null ? q.en.q : q.q,
-      core: q.en.core != null ? q.en.core : '',
-      detail: q.en.detail != null ? q.en.detail : '',
-      bonus: q.en.bonus != null ? q.en.bonus : '',
-      pitfall: q.en.pitfall != null ? q.en.pitfall : '',
-      tags: q.tags || []
-    };
-  }
-  return {
-    cat: q.cat,
-    q: q.q,
-    core: q.core || '',
-    detail: q.detail || '',
-    bonus: q.bonus || '',
-    pitfall: q.pitfall || '',
-    tags: q.tags || []
-  };
-}
-
-function visibleQuestions() {
-  return QUESTIONS
-    .map((q, i) => ({ q, idx: i }))
-    .filter(({ q }) => currentLang === 'zh' || !!q.en);
-}
-
-function categoriesList() {
-  const map = new Map();
-  visibleQuestions().forEach(({ q }) => map.set(q.cat, (map.get(q.cat) || 0) + 1));
-  return Array.from(map.entries());
-}
 
 let activeCat = 'all';
 let keyword = '';
 
-function applyStaticI18n() {
-  const dict = t();
-  document.documentElement.lang = dict.htmlLang;
-  document.title = dict.pageTitle;
-  document.getElementById('page-title-text').textContent = dict.headerTitle;
-  document.getElementById('page-badge').textContent = dict.headerBadge;
-  document.getElementById('page-subtitle').textContent = dict.headerSubtitle;
-  document.getElementById('total-label').textContent = dict.statTotal;
-  document.getElementById('done-label').textContent = dict.statDone;
-  document.getElementById('review-label').textContent = dict.statReview;
-  document.getElementById('search').placeholder = dict.searchPlaceholder;
-  document.getElementById('topBtn').title = dict.topBtnTitle;
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === currentLang);
-  });
+function categoriesList() {
+  const map = new Map();
+  QUESTIONS.forEach(q => map.set(q.cat, (map.get(q.cat) || 0) + 1));
+  return Array.from(map.entries());
 }
 
 function render() {
-  applyStaticI18n();
-  const dict = t();
   const cats = categoriesList();
-  const visible = visibleQuestions();
-  const total = visible.length;
-  const visibleIdxSet = new Set(visible.map(v => v.idx));
-  const doneCount = Object.entries(progress)
-    .filter(([k, v]) => v === 'done' && visibleIdxSet.has(Number(k))).length;
-  const reviewCount = Object.entries(progress)
-    .filter(([k, v]) => v === 'review' && visibleIdxSet.has(Number(k))).length;
+  const total = QUESTIONS.length;
+  const doneCount = Object.values(progress).filter(v => v === 'done').length;
+  const reviewCount = Object.values(progress).filter(v => v === 'review').length;
   document.getElementById('total-num').textContent = total;
   document.getElementById('done-num').textContent = doneCount;
   document.getElementById('review-num').textContent = reviewCount;
 
   const navEl = document.getElementById('categories');
   navEl.innerHTML = '';
-  navEl.appendChild(createCatBtn('all', dict.catAll, total));
-  cats.forEach(([cat, count]) => navEl.appendChild(createCatBtn(cat, catLabel(cat), count)));
+  navEl.appendChild(createCatBtn('all', '全部', total));
+  cats.forEach(([cat, count]) => navEl.appendChild(createCatBtn(cat, cat, count)));
 
-  const filtered = visible
-    .map(({ q, idx }) => ({ ...getView(q), idx, _origCat: q.cat }))
-    .filter(v => (activeCat === 'all' || v._origCat === activeCat))
+  const filtered = QUESTIONS
+    .map((q, idx) => ({ ...q, idx }))
+    .filter(v => (activeCat === 'all' || v.cat === activeCat))
     .filter(v => {
       if (!keyword) return true;
       const k = keyword.toLowerCase();
@@ -803,33 +628,29 @@ function render() {
   content.innerHTML = '';
 
   if (filtered.length === 0) {
-    const catShown = activeCat === 'all'
-      ? (currentLang === 'en' ? 'all categories' : '所有分类')
-      : catLabel(activeCat);
+    const catShown = activeCat === 'all' ? '所有分类' : activeCat;
     if (keyword) {
       content.innerHTML = `
         <div class="empty">
-          <div class="empty-title">${dict.emptySearchTitle(catShown, keyword)}</div>
-          <div class="empty-hint">${dict.emptySearchHint}</div>
-          <button class="clear-search-btn" id="clearSearchBtn">${dict.emptyClearBtn}</button>
+          <div class="empty-title">在「${catShown}」中没有匹配「${keyword}」的题目 🔍</div>
+          <div class="empty-hint">试试切换到「全部」或换个关键词</div>
+          <button class="clear-search-btn" id="clearSearchBtn">清除搜索</button>
         </div>`;
       document.getElementById('clearSearchBtn').onclick = () => {
         keyword = '';
         document.getElementById('search').value = '';
         render();
       };
-    } else if (currentLang === 'en' && visible.length === 0) {
-      content.innerHTML = `<div class="empty"><div class="empty-title">${dict.emptyNoEnQ}</div></div>`;
     } else {
-      content.innerHTML = `<div class="empty"><div class="empty-title">${dict.emptyNoQ}</div></div>`;
+      content.innerHTML = `<div class="empty"><div class="empty-title">该分类下暂无题目</div></div>`;
     }
     return;
   }
 
   let currentGroup = '';
   filtered.forEach((v) => {
-    if (v._origCat !== currentGroup) {
-      currentGroup = v._origCat;
+    if (v.cat !== currentGroup) {
+      currentGroup = v.cat;
       const title = document.createElement('div');
       title.className = 'group-title';
       title.textContent = v.cat;
@@ -854,13 +675,12 @@ function createCatBtn(key, label, count) {
 }
 
 function buildCard(v) {
-  const dict = t();
   const card = document.createElement('div');
   const state = progress[v.idx];
   card.className = 'qcard' + (state === 'done' ? ' done' : '');
 
   const tagsHtml = (v.tags || []).map(tg =>
-    `<span class="tag ${tg}">${dict.tagLabel[tg] || tg}</span>`).join('');
+    `<span class="tag ${tg}">${TAG_LABELS[tg] || tg}</span>`).join('');
 
   card.innerHTML = `
     <div class="q-head">
@@ -873,29 +693,29 @@ function buildCard(v) {
     </div>
     <div class="q-body">
       ${v.core ? `<div class="ans-block">
-        <div class="ans-label">${dict.coreLabel}</div>
+        <div class="ans-label">💡 核心要点</div>
         <div class="ans-content">${v.core}</div>
       </div>` : ''}
       ${v.detail ? `<div class="ans-block">
-        <div class="ans-label">${dict.detailLabel}</div>
+        <div class="ans-label">📖 详细展开</div>
         <div class="ans-content">${v.detail}</div>
       </div>` : ''}
       ${v.bonus ? `<div class="ans-block">
-        <div class="ans-label bonus">${dict.bonusLabel}</div>
+        <div class="ans-label bonus">⭐ 加分回答</div>
         <div class="ans-content">${v.bonus}</div>
       </div>` : ''}
       ${v.pitfall ? `<div class="ans-block">
-        <div class="ans-label pitfall">${dict.pitfallLabel}</div>
+        <div class="ans-label pitfall">⚠️ 容易踩坑</div>
         <div class="ans-content">${v.pitfall}</div>
       </div>` : ''}
       <div class="action-row">
         <button class="action-btn ${state === 'done' ? 'done' : ''}" data-action="done" data-idx="${v.idx}">
-          ${state === 'done' ? dict.btnDoneActive : dict.btnDone}
+          ${state === 'done' ? '✓ 已掌握' : '标记已掌握'}
         </button>
         <button class="action-btn ${state === 'review' ? 'review' : ''}" data-action="review" data-idx="${v.idx}">
-          ${state === 'review' ? dict.btnReviewActive : dict.btnReview}
+          ${state === 'review' ? '◷ 待复习' : '标记待复习'}
         </button>
-        <button class="action-btn" data-action="reset" data-idx="${v.idx}">${dict.btnReset}</button>
+        <button class="action-btn" data-action="reset" data-idx="${v.idx}">清除</button>
       </div>
     </div>
   `;
@@ -923,16 +743,6 @@ function buildCard(v) {
 /* ============================================================
    事件绑定
 ============================================================ */
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.onclick = () => {
-    const next = btn.dataset.lang;
-    if (next === currentLang) return;
-    currentLang = next;
-    localStorage.setItem(LANG_KEY, currentLang);
-    render();
-  };
-});
-
 document.getElementById('search').addEventListener('input', (e) => {
   keyword = e.target.value.trim();
   render();

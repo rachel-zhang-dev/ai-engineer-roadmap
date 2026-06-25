@@ -18,8 +18,7 @@ open questions.html
 
 待补充:
 - [ ] 用户提供更多真题 / 整理后的题目
-- [ ] 补全英文版本
-- [ ] 添加 Cheat Sheets
+- [ ] (可选)添加 Cheat Sheets 速记单
 
 ---
 
